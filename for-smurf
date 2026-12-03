@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ "${LANG:-}" == ru* ]]; then
+  MSG_NO_ROOT="❌ Ошибка: Требуются права суперпользователя. Используйте: sudo ./for-smurf <команда>"
+  MSG_OK_APPLY="✅ Политики успешно применены."
+  MSG_OK_REMOVE="✅ Политики успешно удалены."
+  MSG_USAGE_1="🦊 Использование: sudo ./for-smurf {cp|rm}"
+  MSG_USAGE_2="   cp - Применить политики"
+  MSG_USAGE_3="   rm - Удалить политики"
+else
+  MSG_NO_ROOT="❌ Error: Root privileges required. Please use: sudo ./for-smurf <command>"
+  MSG_OK_APPLY="✅ Policies applied successfully."
+  MSG_OK_REMOVE="✅ Policies removed successfully."
+  MSG_USAGE_1="🦊 Usage: sudo ./for-smurf {cp|rm}"
+  MSG_USAGE_2="   cp - Apply policies"
+  MSG_USAGE_3="   rm - Remove policies"
+fi
+
+if [[ $EUID -ne 0 ]]; then
+  echo "$MSG_NO_ROOT"
+  exit 1
+fi
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+cp-file() {
+  cp "$SCRIPT_DIR/policies.json" /usr/lib/firefox/distribution/policies.json
+  echo "$MSG_OK_APPLY"
+}
+
+rm-file() {
+  rm -f /usr/lib/firefox/distribution/policies.json
+  echo "$MSG_OK_REMOVE"
+}
+
+case "${1:-}" in
+cp) cp-file ;;
+rm) rm-file ;;
+*)
+  echo "$MSG_USAGE_1"
+  echo "$MSG_USAGE_2"
+  echo "$MSG_USAGE_3"
+  echo "UwU 💖"
+  ;;
+esac
