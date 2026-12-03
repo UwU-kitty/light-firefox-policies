@@ -18,29 +18,6 @@
         "Value": "blocked",
         "Locked": true
       }
-    },
-    "GenerativeAI": {
-      "Enabled": false,
-      "Chatbot": false,
-      "LinkPreviews": false,
-      "TabGroups": false,
-      "Locked": true
-    },
-    "AIChatbot": {
-      "Prompts": {
-        "Enabled": false
-      },
-      "Providers": {
-        "BuiltIn": {
-          "Anthropic Claude": true,
-          "ChatGPT": false,
-          "Copilot": false,
-          "Google Gemini": false,
-          "HuggingChat": false,
-          "Mistral Vibe": false,
-          "localhost": false
-        }
-      }
     }
   }
 }
